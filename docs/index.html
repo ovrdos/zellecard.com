@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#34205f">
+  <meta name="description" content="Thoughtful digital and printable greeting cards, made personal with your words and photos.">
+  <title>Greeting Studio | Make Every Occasion Meaningful</title>
+  <style>
+    :root {
+      --ink: #24212b;
+      --muted: #716d79;
+      --indigo: #34205f;
+      --indigo-2: #4c3679;
+      --lavender: #e9dfff;
+      --lavender-soft: #f5f0fc;
+      --champagne: #d8b879;
+      --ivory: #faf9f6;
+      --white: #fff;
+      --line: rgba(52,32,95,.12);
+      --shadow: 0 22px 70px rgba(38,24,65,.12);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    .skip-link { position: absolute; top: 8px; left: 8px; z-index: 1000; padding: 12px 16px; color: #fff; background: #24212b; border-radius: 8px; transform: translateY(-160%); }
+    .skip-link:focus { transform: translateY(0); outline: 3px solid #d8b879; outline-offset: 3px; }
+    :focus-visible { outline: 3px solid #8b5fbf; outline-offset: 3px; }
+    .footer-links { display: flex; justify-content: center; gap: 22px; margin-top: 20px; }
+    .footer-links a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+    .footer-links a:hover { color: #f0d9a7; }
+    @media (forced-colors: active) { .button, .nav-cta { border: 1px solid ButtonText; } }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--ivory);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    .preview-bar {
+      padding: 10px 20px;
+      text-align: center;
+      color: #fff;
+      background: #282331;
+      font-size: 12px;
+      letter-spacing: .035em;
+    }
+    .preview-bar strong { color: #f0d9a7; }
+    .wrap { width: min(1160px, calc(100% - 44px)); margin: 0 auto; }
+    header {
+      position: relative;
+      z-index: 5;
+      background: rgba(250,249,246,.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--indigo);
+      font-weight: 760;
+      letter-spacing: -.045em;
+      font-size: 19px;
+    }
+    .brand-mark {
+      width: 38px; height: 38px;
+      display: grid; place-items: center;
+      border: 1px solid rgba(52,32,95,.2);
+      border-radius: 13px 13px 13px 4px;
+      background: var(--lavender);
+      color: var(--indigo);
+      font-family: Georgia, serif;
+      font-size: 23px;
+      font-weight: 500;
+    }
+    .brand small {
+      display: block;
+      margin-top: 1px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 650;
+      letter-spacing: .15em;
+    }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: #514c5a; font-size: 13px; font-weight: 600; }
+    .nav-links a:hover { color: var(--indigo); }
+    .nav-cta, .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 20px;
+      background: var(--indigo);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(52,32,95,.16);
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); background: var(--indigo-2); }
+    .button.secondary {
+      background: rgba(255,255,255,.7);
+      color: var(--indigo);
+      border: 1px solid rgba(52,32,95,.18);
+      box-shadow: none;
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 92px 0 84px;
+      background:
+        radial-gradient(circle at 78% 35%, rgba(216,184,121,.22), transparent 24%),
+        radial-gradient(circle at 8% 8%, rgba(233,223,255,.8), transparent 34%),
+        var(--ivory);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: 62px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--indigo); font-size: 11px; font-weight: 800;
+      letter-spacing: .16em; text-transform: uppercase;
+    }
+    .eyebrow:before { content: ""; width: 23px; height: 1px; background: var(--champagne); }
+    h1 {
+      max-width: 620px;
+      margin: 20px 0 20px;
+      color: var(--indigo);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(48px, 6vw, 76px);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: .99;
+    }
+    .hero-copy > p { max-width: 500px; color: var(--muted); font-size: 17px; line-height: 1.75; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .micro-note { margin-top: 17px; color: #827d89; font-size: 11px; }
+    .visual {
+      position: relative;
+      min-height: 470px;
+      display: grid;
+      place-items: center;
+    }
+    .halo {
+      position: absolute; width: 390px; height: 390px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #eee6fb, #f7edda);
+      filter: blur(.2px);
+    }
+    .card-art {
+      position: relative;
+      width: min(350px, 82%);
+      min-height: 410px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--indigo);
+      background: #fffdf9;
+      border: 1px solid rgba(52,32,95,.12);
+      border-radius: 8px;
+      box-shadow: 0 28px 70px rgba(43,30,68,.2);
+      transform: rotate(4deg);
+    }
+    .card-art:before {
+      content: ""; position: absolute; inset: 12px;
+      border: 1px solid rgba(216,184,121,.65); pointer-events: none;
+    }
+    .card-art .flower { color: #b18b53; font-size: 40px; line-height: 1; }
+    .card-art .script {
+      margin: 18px 0 10px;
+      font-family: Georgia, serif;
+      font-size: 38px;
+      font-style: italic;
+      line-height: 1.1;
+    }
+    .card-art .sub { max-width: 210px; color: #80748e; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .floating-note {
+      position: absolute; right: -2px; bottom: 45px;
+      padding: 15px 18px; max-width: 185px;
+      background: #fff; border: 1px solid var(--line);
+      border-radius: 15px; box-shadow: var(--shadow);
+      color: var(--muted); font-size: 11px;
+    }
+    .floating-note strong { display: block; color: var(--indigo); font-size: 13px; margin-bottom: 3px; }
+    section { padding: 84px 0; }
+    .section-head { max-width: 650px; margin: 0 auto 42px; text-align: center; }
+    .kicker { color: #9a7947; font-size: 10px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+    h2 {
+      margin: 10px 0 12px; color: var(--indigo);
+      font-family: Georgia, serif; font-size: clamp(34px, 4vw, 48px);
+      font-weight: 500; letter-spacing: -.04em; line-height: 1.08;
+    }
+    .section-head p { margin: 0; color: var(--muted); }
+    .occasions { background: #fff; }
+    .occasion-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 17px; }
+    .occasion {
+      min-height: 205px; padding: 23px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid var(--line); border-radius: 18px;
+      background: var(--ivory); transition: transform .2s, box-shadow .2s;
+    }
+    .occasion:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .occasion .symbol { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: var(--lavender); color: var(--indigo); font-size: 24px; }
+    .occasion:nth-child(2) .symbol { background: #f4ead7; }
+    .occasion:nth-child(3) .symbol { background: #e5eee7; }
+    .occasion:nth-child(4) .symbol { background: #f8e5e8; }
+    .occasion h3 { margin: 22px 0 3px; color: var(--indigo); font-family: Georgia, serif; font-size: 22px; font-weight: 500; }
+    .occasion p { margin: 0; color: var(--muted); font-size: 12px; }
+    .how { background: var(--lavender-soft); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .step { padding: 27px; border: 1px solid rgba(52,32,95,.1); border-radius: 18px; background: rgba(255,255,255,.72); }
+    .step-num { color: #b18b53; font-family: Georgia, serif; font-size: 30px; }
+    .step h3 { margin: 13px 0 7px; color: var(--indigo); font-size: 16px; }
+    .step p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .gift { background: var(--ivory); }
+    .gift-panel {
+      display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 45px;
+      padding: 48px; border-radius: 26px; color: #fff;
+      background: linear-gradient(125deg, #34205f, #4b3675);
+      box-shadow: 0 25px 65px rgba(52,32,95,.16);
+    }
+    .gift-panel h2 { color: #fff; }
+    .gift-panel p { max-width: 470px; color: rgba(255,255,255,.76); }
+    .gift-visual {
+      min-height: 230px; display: grid; place-items: center;
+      border: 1px solid rgba(255,255,255,.18); border-radius: 18px;
+      background: radial-gradient(circle, rgba(216,184,121,.22), transparent 55%), rgba(255,255,255,.05);
+    }
+    .gift-envelope { width: 180px; height: 120px; position: relative; border-radius: 8px; background: #f8f1e6; box-shadow: 0 18px 40px rgba(0,0,0,.2); }
+    .gift-envelope:before { content: ""; position: absolute; inset: 0; background: #e8d8bf; clip-path: polygon(0 0,50% 57%,100% 0); border-radius: 8px 8px 0 0; }
+    .gift-envelope:after { content: "✦"; position: absolute; left: 70px; top: 45px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--indigo); color: #f3dcae; font-size: 20px; }
+    .trust { background: #fff; }
+    .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .trust-item { padding: 23px; border: 1px solid var(--line); border-radius: 16px; }
+    .trust-item strong { display: block; margin: 10px 0 5px; color: var(--indigo); font-size: 14px; }
+    .trust-item p { margin: 0; color: var(--muted); font-size: 12px; }
+    .trust-icon { color: #9a7947; font-size: 22px; }
+    .closing { padding: 75px 0; text-align: center; background: #f2edf8; }
+    .closing p { color: var(--muted); }
+    footer { padding: 28px 0; background: #282331; color: rgba(255,255,255,.7); font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+    .footer-inner strong { color: #fff; letter-spacing: .04em; }
+    .legal-note { max-width: 720px; margin: 18px auto 0; color: rgba(255,255,255,.52); font-size: 10px; line-height: 1.6; text-align: center; }
+    .mobile-menu { display: none; }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 25px; }
+      .hero { padding: 65px 0 50px; }
+      .hero-copy { text-align: center; }
+      .hero-copy > p { margin-left: auto; margin-right: auto; }
+      .eyebrow { justify-content: center; }
+      .actions { justify-content: center; }
+      .visual { min-height: 410px; }
+      .occasion-grid { grid-template-columns: repeat(2, 1fr); }
+      .gift-panel { grid-template-columns: 1fr; padding: 34px; }
+      .steps, .trust-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 30px, 1160px); }
+      .nav { min-height: 70px; }
+      .nav-links { display: none; }
+      .nav-cta { padding: 11px 14px; font-size: 11px; }
+      .brand { font-size: 16px; }
+      .hero { padding-top: 55px; }
+      h1 { font-size: 51px; }
+      .hero-copy > p { font-size: 15px; }
+      .visual { min-height: 365px; }
+      .halo { width: 300px; height: 300px; }
+      .card-art { min-height: 330px; }
+      .floating-note { right: 0; bottom: 12px; }
+      section { padding: 64px 0; }
+      .occasion-grid { gap: 10px; }
+      .occasion { min-height: 175px; padding: 16px; }
+      .gift-panel { padding: 26px 20px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="preview-bar"><strong>COMING SOON</strong> · A more personal way to share the moments that matter.</div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Greeting Card Studio home">
+        <span class="brand-mark" aria-hidden="true">g</span>
+        <span>GREETING STUDIO<small>A MORE THOUGHTFUL HELLO</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#occasions">Occasions</a>
+        <a href="#how">How it works</a>
+        <a href="#gifting">Thoughtful gifts</a>
+        <a href="#trust">Our approach</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Explore the collection <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">MAKE THE MOMENT PERSONAL</span>
+          <h1>Make every occasion more meaningful.</h1>
+          <p>Thoughtful digital and printable greeting cards, made personal with your words, your photos, and the little details that make someone feel remembered.</p>
+          <div class="actions">
+            <a class="button" href="#occasions">Explore occasions <span aria-hidden="true">→</span></a>
+            <a class="button secondary" href="#how">See how it works</a>
+          </div>
+          <div class="micro-note">Card creation and delivery are not yet available. Join us as we prepare to launch.</div>
+        </div>
+        <div class="visual" role="img" aria-label="Decorative illustration of an elegant greeting card with the words just for you">
+          <div class="halo"></div>
+          <div class="card-art">
+            <div class="flower" aria-hidden="true">✳</div>
+            <div class="script">just for you</div>
+            <div class="sub">A little note from the heart</div>
+            <div style="margin-top:27px;color:#b18b53;font-size:18px" aria-hidden="true">— ✧ —</div>
+          </div>
+          <div class="floating-note"><strong>Made personal.</strong>A message, a memory, a moment worth keeping.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="occasions" id="occasions">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">SOMETHING FOR EVERY MOMENT</span>
+          <h2>Say it in a way they'll remember.</h2>
+          <p>From everyday appreciation to the milestones that deserve a little extra thought.</p>
+        </div>
+        <div class="occasion-grid">
+          <article class="occasion"><div class="symbol" aria-hidden="true">✿</div><div><h3>Birthday</h3><p>Celebrate their next chapter.</p></div></article>
+          <article class="occasion"><div class="symbol" aria-hidden="true">♡</div><div><h3>Thank you</h3><p>Make gratitude feel personal.</p></div></article>
+          <article class="occasion"><div class="symbol" aria-hidden="true">✧</div><div><h3>Congratulations</h3><p>Recognize a moment of pride.</p></div></article>
+          <article class="occasion"><div class="symbol" aria-hidden="true">☼</div><div><h3>Just because</h3><p>Brighten an ordinary day.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">SIMPLE BY DESIGN</span>
+          <h2>A thoughtful card, your way.</h2>
+          <p>Choose a design, make it personal, and share a message that matters.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-num">01</div><h3>Choose a design</h3><p>Browse a curated collection of cards organized around occasions, moods, and meaningful moments.</p></article>
+          <article class="step"><div class="step-num">02</div><h3>Make it yours</h3><p>Add a message, names, and an optional photo. Review the design before deciding how to share it.</p></article>
+          <article class="step"><div class="step-num">03</div><h3>Share the moment</h3><p>Digital sharing and print-ready cards are planned. Availability will be announced when these features are ready.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="gift" id="gifting">
+      <div class="wrap gift-panel">
+        <div>
+          <span class="kicker" style="color:#e7c98f">A LITTLE SOMETHING EXTRA</span>
+          <h2>Let the message be the gift. Add a thoughtful gesture if you wish.</h2>
+          <p>A card can carry a thoughtful message alongside gift instructions you choose to provide. We do not process payments, generate payment codes, or ask for financial credentials.</p>
+          <a class="button secondary" href="#trust">Our safety principles</a>
+        </div>
+        <div class="gift-visual" aria-hidden="true"><div class="gift-envelope"></div></div>
+      </div>
+    </section>
+
+    <section class="trust" id="trust">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">THOUGHTFUL FROM THE START</span>
+          <h2>Trust should be part of the experience.</h2>
+          <p>We are building around clear communication, privacy, and accessible experiences. The service is not yet accepting orders or delivering cards.</p>
+        </div>
+        <div class="trust-grid">
+          <article class="trust-item"><div class="trust-icon" aria-hidden="true">◇</div><strong>Clear sender and recipient</strong><p>Make it easy to understand who created a card and who it is intended for.</p></article>
+          <article class="trust-item"><div class="trust-icon" aria-hidden="true">⌑</div><strong>Private sharing by design</strong><p>Any future card-sharing feature will be designed with private links, appropriate access controls, and recipient privacy safeguards.</p></article>
+          <article class="trust-item"><div class="trust-icon" aria-hidden="true">✧</div><strong>Transparent gift instructions</strong><p>Never ask for banking passwords, PINs, or one-time passcodes. Recipients should verify any payment independently in their own provider app.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="contact">
+      <div class="wrap">
+        <span class="kicker">COMING SOON</span>
+        <h2>Make a moment of it.</h2>
+        <p>A more personal way to send a few words that matter. We are preparing the experience and its safeguards before launch.</p>
+        <a class="button" href="mailto:hello@example.com?subject=Greeting%20Studio%20updates">Contact us</a>
+        <div class="micro-note">Contact email is a placeholder and must be replaced before launch.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <strong>GREETING STUDIO</strong>
+        <span>Launching soon · No card ordering or payment functionality yet</span>
+        <span>© <span id="year"></span></span>
+      </div>
+      <div class="footer-links" aria-label="Legal and accessibility information">
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="accessibility.html">Accessibility</a>
+        <a href="terms.html">Terms</a>
+      </div>
+      <p class="legal-note">Greeting Studio is preparing a greeting-card service. Card creation, delivery, ordering, and payment features are not currently available. We are not affiliated with or endorsed by any bank or payment provider. The proposed product name and domain remain subject to legal and trademark review.</p>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
