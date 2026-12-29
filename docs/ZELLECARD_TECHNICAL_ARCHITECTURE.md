@@ -266,3 +266,34 @@ A milestone is not complete because code was generated. Require:
 - Security and privacy controls reviewed.
 - No live vendor charge or shipment without explicit approval.
 - PR contains summary, test evidence, known limitations and rollback notes.
+
+
+## 14. Reuse, open-source and production-readiness investigation
+
+Before implementing a capability, inspect the repository, AWS account, current services, workflows, packages, existing code and configurations. Prefer reuse and extension over replacement or greenfield work. Verify what is actually deployed; architecture documents are not evidence that a control is enabled.
+
+For each workstream, evaluate:
+- Established GitHub repositories, official samples, SDKs, frameworks and reference implementations.
+- skills.sh agent skills that can safely accelerate implementation, review, testing, security and operations.
+- Artifact distributions and registries such as npm, PyPI, Maven Central, NuGet, Docker Hub, Amazon ECR and GitHub Packages.
+- License and redistribution rights, maintenance/release activity, security advisories, dependency health, adoption, tests, compatibility, SBOM/provenance, documentation and integration cost.
+
+Do not equate popularity, a skill listing, a passing sample build or a package registry listing with production readiness. Pin and verify selected versions, review transitive dependencies and license obligations, and run project-specific tests. Record decisions and rejected alternatives in an ADR or dependency evaluation.
+
+Initial candidates to evaluate, not automatic mandates:
+- OpenTelemetry JS and OpenTelemetry JS Contrib for instrumentation.
+- AWS Distro for OpenTelemetry and AWS CloudWatch Agent/OTLP integrations for AWS telemetry.
+- GitHub-native Dependabot and CodeQL where enabled.
+- Trivy, Gitleaks, Semgrep, OWASP ZAP and Checkov where they fill gaps not already covered.
+- Existing AWS service capabilities before adding self-hosted Prometheus/Grafana/Loki/Tempo.
+
+Skills.sh candidates must be inspected at their source repository and skill instructions before installation. Treat skills as untrusted executable guidance: review commands, permissions, network access and file operations; do not run destructive actions or expose secrets.
+
+## 15. Observability, security and recovery gates
+
+Read and implement the controls in:
+- `docs/ZELLECARD_OBSERVABILITY_SLO.md`
+- `docs/ZELLECARD_SECURITY_STANDARD.md`
+- `docs/ZELLECARD_DISASTER_RECOVERY.md`
+
+These are required engineering standards. At Phase 1, add safe structured logging, correlation IDs and an OpenTelemetry foundation where it can be validated without requiring production AWS credentials. Do not provision or duplicate AWS monitoring/security resources until reconnaissance identifies the current state and the owner approves any required account changes. Add CI security checks based on existing GitHub capabilities and documented gaps. Recovery infrastructure and production SLO commitments are later release gates, not assumptions.
