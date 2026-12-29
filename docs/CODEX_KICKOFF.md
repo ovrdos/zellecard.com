@@ -128,3 +128,10 @@ In addition to the existing reconnaissance report, include:
 - Dependency versions are pinned through the chosen lockfile; license/security review is recorded.
 - The PR explains what existing controls were reused, what was added, what remains unconfigured, and any AWS cost/permission implications.
 - Do not provision AWS resources or enable account-level services as part of this phase without explicit approval.
+
+
+## Critical existing implementation discovery
+
+An existing open draft PR #1, `feat/greeting-studio-mvp-foundation`, already contains the Next.js application under `app/`, a catalog/editor and preview, local HTML export, Prisma/PostgreSQL schema, Zod validation and share-token helpers. It is not merged and its own README explicitly says persistent APIs, authentication, secure upload/storage, email, checkout, sharing and fulfillment are not implemented.
+
+**Do not scaffold another Next.js app.** Phase 0 must inspect PR #1 and determine the safest single-branch integration strategy. Treat `app/` in PR #1 as the preferred starting point unless evidence supports a documented alternative. Do not migrate to MongoDB, create `apps/web`, or add Express merely to match an earlier proposal. Decide persistence and API boundaries through an ADR based on the actual implementation. Do not merge PR #1 or change branch strategy without owner approval.
