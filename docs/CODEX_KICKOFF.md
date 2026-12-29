@@ -10,6 +10,7 @@ Read these documents first:
 - `docs/ZELLECARD_TECHNICAL_ARCHITECTURE.md`
 - `docs/ZELLECARD_PROVIDER_ADAPTER_SPEC.md`
 - `docs/COMPLIANCE.md`
+- `docs/ZELLECARD_REUSE_CATALOG.md`
 
 ## Operating rules
 
