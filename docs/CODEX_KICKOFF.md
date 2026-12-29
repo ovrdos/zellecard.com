@@ -92,3 +92,38 @@ At the end of each task, report:
 8. PR link and exact next task.
 
 Stop after Phase 1 and wait for review before Phase 2.
+
+
+## Mandatory pre-implementation investigation
+
+Before choosing tools or writing replacement components:
+1. Inspect the full repository, existing AWS services/resources, GitHub settings, CI, dependencies, current observability/security controls and deployed behavior.
+2. Identify what is already implemented and working. Reuse or extend it; do not rebuild or duplicate it.
+3. Research established open-source GitHub projects, official vendor samples, SDKs and production reference implementations.
+4. Search skills.sh for relevant skills. Read the skill source and inspect its commands, permissions and safety before using it.
+5. Check relevant artifact distributions (npm, PyPI, Maven Central, NuGet, Docker Hub, ECR, GitHub Packages and equivalents). Evaluate maintenance, release evidence, license, security, compatibility, tests and provenance.
+6. Produce a short reuse/selection report with links, version/license, evidence, risks, integration fit and reason for build-vs-buy decisions.
+7. Never treat stars, package downloads, skill listings or sample code as proof of production readiness.
+
+Read these mandatory operational standards before implementation:
+- `docs/ZELLECARD_OBSERVABILITY_SLO.md`
+- `docs/ZELLECARD_SECURITY_STANDARD.md`
+- `docs/ZELLECARD_DISASTER_RECOVERY.md`
+
+## Expanded Phase 0 deliverables
+
+In addition to the existing reconnaissance report, include:
+- Current-state inventory of observability, security, backup/recovery and CI controls.
+- Existing AWS resources/services and GitHub security features, with enabled/disabled/unknown status. Do not infer enablement from service availability.
+- Open-source, skills.sh and artifact-distribution evaluation for Phase 1 choices.
+- A reuse-first recommendation and explicit gaps. No duplicate infrastructure or paid service additions without approval.
+
+## Expanded Phase 1 acceptance criteria
+
+- Structured logs and correlation IDs exist for the API; sensitive fields are redacted and tested.
+- OpenTelemetry foundation is added only if compatible with the discovered runtime and can be tested locally; document exporters/configuration without requiring production secrets.
+- Health/readiness endpoints do not leak secrets or sensitive dependency details.
+- CI uses existing GitHub-native security features where available and adds only justified missing checks.
+- Dependency versions are pinned through the chosen lockfile; license/security review is recorded.
+- The PR explains what existing controls were reused, what was added, what remains unconfigured, and any AWS cost/permission implications.
+- Do not provision AWS resources or enable account-level services as part of this phase without explicit approval.
