@@ -297,3 +297,21 @@ Read and implement the controls in:
 - `docs/ZELLECARD_DISASTER_RECOVERY.md`
 
 These are required engineering standards. At Phase 1, add safe structured logging, correlation IDs and an OpenTelemetry foundation where it can be validated without requiring production AWS credentials. Do not provision or duplicate AWS monitoring/security resources until reconnaissance identifies the current state and the owner approves any required account changes. Add CI security checks based on existing GitHub capabilities and documented gaps. Recovery infrastructure and production SLO commitments are later release gates, not assumptions.
+
+## 16. Architecture reconciliation: existing Greeting Studio draft
+
+**Important current-state finding (2026-12-29):** Draft PR #1, `feat/greeting-studio-mvp-foundation`, already contains a Next.js/React/TypeScript application under `app/`. It includes a client-side greeting-card catalog/editor, live preview, local HTML export, Prisma/PostgreSQL schema, Zod validation, Prisma client helper and cryptographic share-token/hash helpers. PR #1 is open and draft, not merged into `main`.
+
+This is existing candidate implementation and must be evaluated before any new application scaffold is created. It is not yet a production application: the PR explicitly lacks persistent card APIs, authentication, secure uploads/storage, PDF generation, email delivery, public share-link workflow, checkout, payment processing and physical fulfillment. Its README says the editor/export are prototype-only.
+
+### Required decision before Phase 1 implementation
+
+- Review PR #1 and its full branch, dependencies, build, tests, schema/migration, accessibility and security. Do not assume its code has passed validation.
+- Preserve the existing `app/` layout as the preferred starting point unless a documented technical review identifies a material reason not to.
+- Do not create `apps/web` as a duplicate Next.js frontend.
+- Do not switch the existing Prisma/PostgreSQL model to MongoDB or introduce an Express API solely because an earlier proposed architecture mentioned them. Compare persistence/API options against the existing code and document the decision in an ADR.
+- Determine whether to continue on PR #1's branch, merge/rebase it after owner review, or port its accepted code into a single integration branch. Avoid parallel divergent implementations.
+- Keep the static GitHub Pages site under `docs/` and `docs/CNAME` unchanged.
+- Treat existing share-token helpers and database schema as starting points requiring review, not as a secure share-link system or production data service.
+
+The Phase 0 report and issue #3 govern this reconciliation. No duplicate scaffold should be generated until the owner has reviewed the branch strategy.
